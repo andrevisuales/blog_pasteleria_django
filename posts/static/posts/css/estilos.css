@@ -1,0 +1,74 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F9CBDF;
+    color: #492119;
+    line-height: 1.6;
+}
+
+/* Encabezado */
+header {
+    background-color: #492119;
+    padding: 24px;
+}
+
+/* Menú de navegación */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+nav a {
+    color: #F9CBDF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #FFF9B0;
+}
+
+/* Contenido principal */
+main {
+    max-width: 850px;
+    margin: 48px auto;
+    padding: 40px;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+}
+
+/* Títulos */
+h1 {
+    font-size: 36px;
+    color: #492119;
+    margin-top: 0;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 6px;
+    background-color: #FFF9B0;
+    border-radius: 4px;
+    margin-top: 12px;
+}
+
+/* Párrafos */
+p {
+    font-size: 18px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+    main {
+        margin: 24px 16px;
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
