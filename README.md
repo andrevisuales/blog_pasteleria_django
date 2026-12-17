@@ -1,10 +1,11 @@
+
 # Blog de Pastelería
 
 Proyecto personal dedicado a la pastelería, donde documento recetas, técnicas y aprendizajes durante mi formación gastronómica.
 
-En esta etapa, el blog comienza su transición de un programa de Python por consola a una aplicación web desarrollada con Django.
+El proyecto consiste en un blog web desarrollado con Django, que incorpora progresivamente nuevas funcionalidades a lo largo de la diplomatura de Python.
 
-El proyecto cuenta con una estructura base de Django, una configuración regional en español y una aplicación llamada `posts`, destinada a gestionar las futuras publicaciones del blog.
+En esta etapa, el blog cuenta con una primera interfaz visual, dos páginas navegables, templates HTML reutilizables y estilos CSS personalizados.
 
 ## Estructura del proyecto
 
@@ -30,29 +31,78 @@ blog_pasteleria_django/
     ├── models.py
     ├── tests.py
     ├── views.py
-    └── migrations/
-        └── __init__.py
+    ├── urls.py
+    │
+    ├── migrations/
+    │   └── __init__.py
+    │
+    ├── templates/
+    │   └── posts/
+    │       ├── base.html
+    │       ├── inicio.html
+    │       └── acerca.html
+    │
+    └── static/
+        └── posts/
+            └── css/
+                └── estilos.css
 ```
 
 ## Organización del proyecto y aplicación
 
 - `manage.py`: permite ejecutar los comandos de administración de Django.
-- `blog_project/`: contiene la configuración general del proyecto, incluyendo el idioma, la zona horaria y las aplicaciones registradas.
-- `posts/`: aplicación destinada a gestionar las futuras publicaciones del blog de pastelería.
+- `blog_project/`: contiene la configuración general del proyecto, incluyendo el idioma, la zona horaria, las aplicaciones registradas y las rutas principales.
+- `posts/`: aplicación destinada a gestionar el contenido y las futuras publicaciones del blog.
+- `posts/views.py`: contiene las funciones que renderizan los templates de cada página.
+- `posts/urls.py`: define las rutas de navegación de la aplicación.
+- `templates/posts/`: contiene los archivos HTML y la plantilla base reutilizable.
+- `static/posts/css/`: contiene la hoja de estilos personalizada del blog.
 - `requirements.txt`: contiene las dependencias y sus versiones necesarias para ejecutar el proyecto.
 - `.gitignore`: evita incluir el entorno virtual, la base de datos local y los archivos temporales de Python en el repositorio.
 
 ## Cambios respecto a la entrega anterior
 
-En la Pre-entrega 6, el blog de pastelería funcionaba como un programa de Python por consola, utilizando Programación Orientada a Objetos (POO) y persistencia de datos mediante JSON.
+En la Pre-entrega 7, comenzamos la transición del blog hacia una aplicación web con Django, creando la estructura base del proyecto, configurando el entorno de desarrollo y registrando la aplicación `posts`.
 
-En esta entrega, comenzamos la transición del blog hacia una aplicación web con Django. Creamos la estructura base del proyecto, configuramos el idioma y la zona horaria, registramos la aplicación `posts` y preparamos los archivos necesarios para su instalación y ejecución.
+En la Pre-entrega 8, avanzamos en la construcción de una primera versión visual y navegable del blog, incorporando:
 
-Esta estructura será el punto de partida para desarrollar un blog web dedicado a compartir recetas, técnicas y aprendizajes relacionados con la pastelería, incorporando nuevas funcionalidades en las próximas entregas.
+- Una plantilla base HTML reutilizable.
+- Una página de Inicio con la presentación del blog.
+- Una página Acerca de con una breve presentación personal y el propósito del sitio.
+- Herencia de templates mediante las etiquetas `extends` y `block`.
+- Vistas basadas en funciones que utilizan `render()`.
+- Configuración de rutas mediante `path()` e `include()`.
+- Un menú de navegación entre ambas páginas.
+- Archivos estáticos y estilos CSS personalizados.
+- Una identidad visual inspirada en la pastelería, utilizando una paleta de colores chocolate, rosa, blanco y pequeños detalles en vainilla.
+- Adaptación básica a pantallas pequeñas.
+
+En esta etapa, el proyecto permite comprender e implementar el flujo de rutas, vistas, templates y archivos estáticos de Django.
+
+La gestión de publicaciones mediante modelos, bases de datos y formularios se incorporará en las próximas entregas.
+
+## Requisitos del proyecto
+
+Para ejecutar el blog de pastelería de forma local, es necesario contar con:
+
+- Python 3.12 como versión mínima.
+- Git.
+- pip para instalar las dependencias.
+
+El proyecto fue desarrollado y probado localmente con Python 3.15.0.
+
+Las dependencias utilizadas son:
+
+- Django 6.1.4
+- asgiref 3.13.0
+- sqlparse 0.6.1
+
+Estas dependencias se encuentran especificadas en el archivo `requirements.txt`.
+
+Documentación de compatibilidad de Python y Django:
+https://docs.djangoproject.com/en/6.1/faq/install/
 
 ## Instalación y ejecución del proyecto
-
-Para ejecutar el blog de pastelería de forma local, es necesario tener una versión de Python 3 compatible con Django y Git instalados.
 
 ### 1. Clonar el repositorio
 
@@ -108,10 +158,16 @@ python manage.py runserver
 
 ### 7. Abrir el proyecto en el navegador
 
-Ingresar a:
+Página de Inicio:
 
 http://127.0.0.1:8000/
 
-En esta etapa del blog de pastelería, se visualizará la pantalla inicial de Django, que permite comprobar que la instalación y la configuración del proyecto funcionan correctamente.
+Página Acerca de:
+
+http://127.0.0.1:8000/acerca/
+
+Ambas páginas comparten una estructura HTML base, un menú de navegación y una hoja de estilos CSS personalizada.
+
+En esta etapa pueden aparecer advertencias sobre migraciones pendientes de Django, las cuales no impiden el funcionamiento de las páginas implementadas.
 
 Para detener el servidor, presionar `Ctrl + C`.
