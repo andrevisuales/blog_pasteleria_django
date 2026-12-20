@@ -1,0 +1,25 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+    <h1>Blog de Pastelería</h1>
+    <p>¡Bienvenidos a mi blog de pastelería!</p>
+    <p>Un espacio para compartir recetas, técnicas, conocimientos y aprendizajes sobre el mundo de la pastelería.</p>
+
+    <section class="publicaciones">
+        <h2>Últimas publicaciones</h2>
+
+        {% for post in posts %}
+            <article class="post">
+                <h3>{{ post.titulo }}</h3>
+                <p>Autora: {{ post.autor }}</p>
+                <p>Publicado el {{ post.fecha_creacion|date:"d/m/Y" }}</p>
+
+                <div class="post-contenido">
+                    {{ post.contenido|linebreaks }}
+                </div>
+            </article>
+        {% empty %}
+            <p>Todavía no hay publicaciones disponibles.</p>
+        {% endfor %}
+    </section>
+{% endblock %}
