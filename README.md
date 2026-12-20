@@ -1,11 +1,10 @@
-
 # Blog de Pastelería
 
 Proyecto personal dedicado a la pastelería, donde documento recetas, técnicas y aprendizajes durante mi formación gastronómica.
 
 El proyecto consiste en un blog web desarrollado con Django, que incorpora progresivamente nuevas funcionalidades a lo largo de la diplomatura de Python.
 
-En esta etapa, el blog cuenta con una primera interfaz visual, dos páginas navegables, templates HTML reutilizables y estilos CSS personalizados.
+En esta etapa, el blog cuenta con una interfaz visual, dos páginas navegables, templates HTML reutilizables, estilos CSS personalizados y un sistema de gestión de publicaciones mediante modelos, bases de datos y el panel administrativo de Django.
 
 ## Estructura del proyecto
 
@@ -34,13 +33,15 @@ blog_pasteleria_django/
     ├── urls.py
     │
     ├── migrations/
-    │   └── __init__.py
+    │   ├── __init__.py
+    │   └── 0001_initial.py
     │
     ├── templates/
     │   └── posts/
     │       ├── base.html
     │       ├── inicio.html
-    │       └── acerca.html
+    │       ├── acerca.html
+    │       └── lista_posts.html
     │
     └── static/
         └── posts/
@@ -52,19 +53,27 @@ blog_pasteleria_django/
 
 - `manage.py`: permite ejecutar los comandos de administración de Django.
 - `blog_project/`: contiene la configuración general del proyecto, incluyendo el idioma, la zona horaria, las aplicaciones registradas y las rutas principales.
-- `posts/`: aplicación destinada a gestionar el contenido y las futuras publicaciones del blog.
-- `posts/views.py`: contiene las funciones que renderizan los templates de cada página.
+- `posts/`: aplicación destinada a gestionar el contenido y las publicaciones del blog.
+- `posts/models.py`: define el modelo Post y los campos que conforman cada publicación.
+- `posts/admin.py`: configura la administración de publicaciones desde el panel administrativo de Django.
+- `posts/migrations/`: contiene las migraciones que permiten crear y actualizar la estructura de la base de datos.
+- `posts/views.py`: contiene las funciones que realizan consultas a la base de datos y renderizan los templates.
 - `posts/urls.py`: define las rutas de navegación de la aplicación.
 - `templates/posts/`: contiene los archivos HTML y la plantilla base reutilizable.
+- `lista_posts.html`: presenta la bienvenida al blog y muestra dinámicamente las publicaciones disponibles.
 - `static/posts/css/`: contiene la hoja de estilos personalizada del blog.
 - `requirements.txt`: contiene las dependencias y sus versiones necesarias para ejecutar el proyecto.
 - `.gitignore`: evita incluir el entorno virtual, la base de datos local y los archivos temporales de Python en el repositorio.
 
-## Cambios respecto a la entrega anterior
+## Evolución del proyecto
 
-En la Pre-entrega 7, comenzamos la transición del blog hacia una aplicación web con Django, creando la estructura base del proyecto, configurando el entorno de desarrollo y registrando la aplicación `posts`.
+### Pre-entrega 7
 
-En la Pre-entrega 8, avanzamos en la construcción de una primera versión visual y navegable del blog, incorporando:
+Comenzamos la transición del blog hacia una aplicación web con Django, creando la estructura base del proyecto, configurando el entorno de desarrollo y registrando la aplicación `posts`.
+
+### Pre-entrega 8
+
+Avanzamos en la construcción de una primera versión visual y navegable del blog, incorporando:
 
 - Una plantilla base HTML reutilizable.
 - Una página de Inicio con la presentación del blog.
@@ -77,15 +86,55 @@ En la Pre-entrega 8, avanzamos en la construcción de una primera versión visua
 - Una identidad visual inspirada en la pastelería, utilizando una paleta de colores chocolate, rosa, blanco y pequeños detalles en vainilla.
 - Adaptación básica a pantallas pequeñas.
 
-En esta etapa, el proyecto permite comprender e implementar el flujo de rutas, vistas, templates y archivos estáticos de Django.
+### Pre-entrega 9
 
-La gestión de publicaciones mediante modelos, bases de datos y formularios se incorporará en las próximas entregas.
+En esta etapa, incorporamos la gestión de publicaciones mediante modelos, bases de datos y el panel administrativo de Django.
+
+Las funcionalidades implementadas son:
+
+- Creación del modelo `Post`.
+- Generación y aplicación de migraciones.
+- Almacenamiento de publicaciones en una base de datos SQLite.
+- Registro y configuración del modelo en el panel administrativo de Django.
+- Creación de un superusuario para administrar el contenido.
+- Creación de tres publicaciones de prueba con diferentes estados.
+- Consultas a la base de datos mediante el ORM de Django.
+- Filtrado de publicaciones según su estado.
+- Ordenamiento de publicaciones por fecha de creación, de la más reciente a la más antigua.
+- Renderizado dinámico de publicaciones mediante un template HTML.
+- Visualización de un mensaje cuando no existen publicaciones disponibles.
+- Actualización de los enlaces del menú mediante la etiqueta `url` de Django.
+- Incorporación de tarjetas y estilos CSS para mejorar la presentación y lectura de las recetas.
+
+La página de Inicio conserva la presentación del blog e incorpora un listado dinámico de las publicaciones que se encuentran en estado publicado.
+
+## Modelo de publicaciones
+
+El modelo `Post` contiene los siguientes campos:
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| titulo | CharField | Título de la publicación, con un máximo de 200 caracteres. |
+| contenido | TextField | Contenido de la publicación. |
+| autor | CharField | Nombre de la persona autora, con un máximo de 100 caracteres. |
+| fecha_creacion | DateTimeField | Fecha y hora de creación, generadas automáticamente. |
+| estado | CharField | Estado actual de la publicación. |
+
+Los estados disponibles son:
+
+- Borrador.
+- Publicado.
+- Archivado.
+
+El estado predeterminado de una nueva publicación es Borrador.
+
+Únicamente las publicaciones en estado Publicado se muestran en la página de Inicio.
 
 ## Requisitos del proyecto
 
 Para ejecutar el blog de pastelería de forma local, es necesario contar con:
 
-- Python 3.12 como versión mínima.
+- Python compatible con la versión de Django especificada.
 - Git.
 - pip para instalar las dependencias.
 
@@ -98,9 +147,6 @@ Las dependencias utilizadas son:
 - sqlparse 0.6.1
 
 Estas dependencias se encuentran especificadas en el archivo `requirements.txt`.
-
-Documentación de compatibilidad de Python y Django:
-https://docs.djangoproject.com/en/6.1/faq/install/
 
 ## Instalación y ejecución del proyecto
 
@@ -150,13 +196,29 @@ En Windows (PowerShell):
 pip install -r requirements.txt
 ```
 
-### 6. Iniciar el servidor de desarrollo
+### 6. Aplicar las migraciones
+
+```bash
+python manage.py migrate
+```
+
+Este comando crea la base de datos local SQLite y las tablas necesarias para el funcionamiento del proyecto.
+
+### 7. Crear un superusuario
+
+```bash
+python manage.py createsuperuser
+```
+
+Completar los datos solicitados en la terminal para crear una cuenta con acceso al panel administrativo.
+
+### 8. Iniciar el servidor de desarrollo
 
 ```bash
 python manage.py runserver
 ```
 
-### 7. Abrir el proyecto en el navegador
+### 9. Abrir el proyecto en el navegador
 
 Página de Inicio:
 
@@ -166,8 +228,43 @@ Página Acerca de:
 
 http://127.0.0.1:8000/acerca/
 
-Ambas páginas comparten una estructura HTML base, un menú de navegación y una hoja de estilos CSS personalizada.
+Panel administrativo:
 
-En esta etapa pueden aparecer advertencias sobre migraciones pendientes de Django, las cuales no impiden el funcionamiento de las páginas implementadas.
+http://127.0.0.1:8000/admin/
+
+Las páginas de Inicio y Acerca de comparten una estructura HTML base, un menú de navegación y una hoja de estilos CSS personalizada.
 
 Para detener el servidor, presionar `Ctrl + C`.
+
+## Gestión de publicaciones
+
+Para crear y administrar publicaciones:
+
+1. Ingresar al panel administrativo de Django.
+2. Iniciar sesión con las credenciales del superusuario creado anteriormente.
+3. Acceder al modelo Post.
+4. Crear una nueva publicación.
+5. Completar los campos de título, contenido y autor.
+6. Seleccionar el estado de la publicación.
+7. Guardar los cambios.
+8. Regresar a la página de Inicio para visualizar las publicaciones que se encuentran en estado Publicado.
+
+El panel administrativo también permite buscar publicaciones por título, contenido o autor, filtrar por estado y fecha de creación, y modificar el estado directamente desde el listado.
+
+## Publicaciones de prueba
+
+Durante el desarrollo de la Pre-entrega 9 se crearon las siguientes publicaciones:
+
+| Publicación | Estado |
+|---|---|
+| Ganache de chocolate y naranja | Publicado |
+| Crema pastelera de vainilla y limón | Publicado |
+| Masa sablée de almendras y vainilla | Borrador |
+
+Estas publicaciones permitieron comprobar el funcionamiento del modelo, el panel administrativo, las consultas mediante el ORM y el renderizado dinámico del contenido.
+
+La base de datos local `db.sqlite3` no se incluye en el repositorio. Por lo tanto, al instalar el proyecto por primera vez, será necesario crear nuevas publicaciones desde el panel administrativo.
+
+Si no existen publicaciones en estado Publicado, la página de Inicio mostrará el mensaje:
+
+"Todavía no hay publicaciones disponibles."
